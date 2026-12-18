@@ -29,53 +29,162 @@ def load(path):
 
 # ------------------------------------------------------------------ Uniqueness
 def check_uniqueness(rows):
-    """Жишээ болгож U1-ийг бичиж өгсөн. U2-ийг (staff_id зөрчил) ТА нэм."""
+    """U1: яг ижил мөр. U2: staff_id өөр овог/нэртэй хүнтэй давхардсан."""
     found = []
     seen = set()
+    staff_names = {}
     for n, r in rows:
         key = tuple(r.values())
         if key in seen:
             found.append((n, "U1 яг ижил мөр"))
         seen.add(key)
-    # TODO U2: нэг staff_id өөр овог/нэртэй хүнд олгогдсон бол доод мөр нь зөрчил
+
+        staff_id = r.get("staff_id", "").strip()
+        person_name = (r.get("lastname", "").strip(), r.get("firstname", "").strip())
+        if staff_id:
+            if staff_id in staff_names and staff_names[staff_id] != person_name:
+                found.append((n, "U2 staff_id өөр овог/нэр"))
+            else:
+                staff_names[staff_id] = person_name
     return found
 
 
 # ------------------------------------------------------------------ Completeness
 def check_completeness(rows):
-    # TODO: заавал талбар хоосон; орлуулагч утгууд ('0', '-', 'мэдээлэл байхгүй' ...)
-    return []
+    required = (
+        "staff_id", "lastname", "firstname", "unit_id", "unit_name",
+        "job_title", "education", "email", "hire_date", "updated_at",
+    )
+    placeholders = {"", "-", "0", "мэдээлэл байхгүй", "байхгүй"}
+    found = []
+    for n, r in rows:
+        for field in required:
+            value = (r.get(field) or "").strip()
+            normalized = value.lower()
+            is_placeholder = normalized in placeholders
+            if "мэдээлэл" in normalized and "байх" in normalized:
+                is_placeholder = True
+            if is_placeholder:
+                found.append((n, f"C1 {field} утгагүй"))
+    return found
 
 
 # ------------------------------------------------------------------ Validity
 def check_validity(rows):
-    # TODO: email формат, нэг нүдэнд олон email, огноо, утас/өрөөний формат
-    return []
+    found = []
+    placeholders = {"", "-", "0", "мэдээлэл байхгүй", "байхгүй"}
+    email_re = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
+    room_re = re.compile(r"^\d{3}[а-яөүё]?$")
+    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+    def present(value):
+        value = (value or "").strip()
+        normalized = value.lower()
+        return value not in placeholders and not (
+            "мэдээлэл" in normalized and "байх" in normalized
+        )
+
+    for n, r in rows:
+        staff_id = (r.get("staff_id") or "").strip()
+        if present(staff_id) and not re.fullmatch(r"S\d{5}", staff_id):
+            found.append((n, "V1 staff_id формат"))
+
+        email = (r.get("email") or "").strip()
+        if present(email) and not email_re.fullmatch(email):
+            found.append((n, "V2 email формат"))
+
+        ext_phone = (r.get("ext_phone") or "").strip()
+        if present(ext_phone) and not re.fullmatch(r"\d{4}", ext_phone):
+            found.append((n, "V3 ext_phone 4 оронтой текст биш"))
+
+        room = (r.get("room") or "").strip()
+        if present(room) and not room_re.fullmatch(room):
+            found.append((n, "V4 өрөөний формат"))
+
+        for field in ("hire_date", "updated_at"):
+            value = (r.get(field) or "").strip()
+            if not present(value):
+                continue
+            if not date_re.fullmatch(value):
+                found.append((n, f"V5 {field} YYYY-MM-DD формат биш"))
+                continue
+            try:
+                parsed = date.fromisoformat(value)
+            except ValueError:
+                found.append((n, f"V5 {field} хүчингүй огноо"))
+                continue
+            if field == "hire_date" and parsed > AS_OF:
+                found.append((n, "V6 hire_date as-of-оос хойш"))
+    return found
 
 
 # ------------------------------------------------------------------ Consistency
 def check_consistency(rows):
-    # TODO: нэрэнд латин үсэг, илүү зай, хяналттай жагсаалтаас гадуур утга
-    return []
+    job_titles = {
+        "Профессор", "Дэд профессор", "Ахлах багш", "Багш", "Туслах багш",
+        "Мэргэжилтэн", "Ахлах мэргэжилтэн", "Нягтлан бодогч",
+        "Номын санч", "Инженер", "Менежер",
+    }
+    educations = {"Бакалавр", "Магистр", "Доктор"}
+    cyrillic_name = re.compile(r"^[А-Яа-яЁёӨөҮү-]+$")
+    found = []
+
+    for n, r in rows:
+        for field in ("lastname", "firstname"):
+            value = r.get(field) or ""
+            stripped = value.strip()
+            if not stripped or stripped == "-" or stripped == "0":
+                continue
+            if value != stripped or re.search(r"\s{2,}", value):
+                found.append((n, f"C2 {field} илүү зай"))
+            if not cyrillic_name.fullmatch(stripped):
+                found.append((n, f"C3 {field} латин/зөвшөөрөгдөөгүй үсэг"))
+
+        job_title = (r.get("job_title") or "").strip()
+        if job_title and job_title not in job_titles:
+            found.append((n, "C4 job_title хяналттай жагсаалтаас гадуур"))
+
+        education = (r.get("education") or "").strip()
+        if education and education not in educations:
+            found.append((n, "C5 education хяналттай жагсаалтаас гадуур"))
+    return found
 
 
 # ------------------------------------------------------------------ Accuracy
 def check_accuracy(rows, units):
-    # TODO: units.csv лавлахтай тулгах. units = {"U01": "Компьютерийн ухааны тэнхим", ...}
-    return []
+    found = []
+    for n, r in rows:
+        unit_id = (r.get("unit_id") or "").strip()
+        unit_name = (r.get("unit_name") or "").strip()
+        if unit_id and unit_id not in units:
+            found.append((n, "A1 unit_id лавлахад байхгүй"))
+        elif unit_id and unit_name and units.get(unit_id) != unit_name:
+            found.append((n, "A2 unit_name лавлахтай таарахгүй"))
+    return found
 
 
 # ------------------------------------------------------------------ Timeliness
 def check_timeliness(rows):
-    # TODO: updated_at хуучирсан эсэх
-    return []
+    stale_before = date(2024, 9, 1)
+    found = []
+    for n, r in rows:
+        value = (r.get("updated_at") or "").strip()
+        if not value:
+            continue
+        try:
+            updated = date.fromisoformat(value)
+        except ValueError:
+            continue
+        if updated < stale_before:
+            found.append((n, "T1 updated_at 2024-09-01-с өмнө"))
+    return found
 
 
 # ------------------------------------------------------------------ De-identification
 def k_anonymity(rows, qi=("unit_id", "job_title", "education")):
     """Хагас таниулагч (qi) хослол нь ГАНЦХАН мөрт таарч буй (k=1) мөрийн дугаарууд."""
-    # TODO (Ажил 5в)
-    return []
+    groups = Counter(tuple(r.get(field, "") for field in qi) for _, r in rows)
+    return [n for n, r in rows if groups[tuple(r.get(field, "") for field in qi)] == 1]
 
 
 # ======================================================== өөрчлөх шаардлагагүй

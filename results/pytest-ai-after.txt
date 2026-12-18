@@ -1,0 +1,23 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- C:\4A\F.CSA313-lab-14\venv\bin\python.exe
+cachedir: .pytest_cache
+rootdir: C:\4A\F.CSA313-lab-14
+configfile: pyproject.toml
+collecting ... collected 14 items
+
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student@example.edu] PASSED [  7%]
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student+lab@university.edu] PASSED [ 14%]
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student_name@sub.example.edu] PASSED [ 21%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student] PASSED [ 28%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[@example.edu] PASSED [ 35%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@example] PASSED [ 42%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@@example.edu] PASSED [ 50%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@example.com,other@example.com] PASSED [ 57%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@test.com] PASSED [ 64%]
+tests_ai/test_validators.py::test_password_strength[short-weak] PASSED   [ 71%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 85%]
+tests_ai/test_validators.py::test_password_strength[Passw0rd-strong] PASSED [ 92%]
+tests_ai/test_validators.py::test_password_strength[A1234567-strong] PASSED [100%]
+
+============================= 14 passed in 0.02s ==============================

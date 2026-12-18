@@ -1,0 +1,39 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- C:\4A\F.CSA313-lab-14\venv\bin\python.exe
+cachedir: .pytest_cache
+rootdir: C:\4A\F.CSA313-lab-14
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 29 items
+
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student@example.edu] PASSED [  3%]
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student+lab@university.edu] PASSED [  6%]
+tests_ai/test_validators.py::test_valid_email_accepts_matching_spec[student_name@sub.example.edu] PASSED [ 10%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student] PASSED [ 13%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[@example.edu] PASSED [ 17%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@example] PASSED [ 20%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@@example.edu] PASSED [ 24%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@example.com,other@example.com] PASSED [ 27%]
+tests_ai/test_validators.py::test_invalid_email_is_rejected[student@test.com] PASSED [ 31%]
+tests_ai/test_validators.py::test_password_strength[short-weak] PASSED   [ 34%]
+tests_ai/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 37%]
+tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 41%]
+tests_ai/test_validators.py::test_password_strength[Passw0rd-strong] PASSED [ 44%]
+tests_ai/test_validators.py::test_password_strength[A1234567-strong] PASSED [ 48%]
+test_check_staff.py::test_u1_exact_duplicate_is_found PASSED             [ 51%]
+test_check_staff.py::test_u1_clean_rows_have_no_duplicates PASSED        [ 55%]
+test_check_staff.py::test_u2_finds_lower_duplicate_staff_id PASSED       [ 58%]
+test_check_staff.py::test_u2_clean_staff_ids_have_no_false_positive PASSED [ 62%]
+test_check_staff.py::test_completeness_finds_missing_and_placeholder PASSED [ 65%]
+test_check_staff.py::test_completeness_clean_row_has_no_issue PASSED     [ 68%]
+test_check_staff.py::test_validity_finds_formats_and_future_hire PASSED  [ 72%]
+test_check_staff.py::test_validity_clean_row_has_no_issue PASSED         [ 75%]
+test_check_staff.py::test_consistency_finds_latin_name_and_controlled_values PASSED [ 79%]
+test_check_staff.py::test_consistency_clean_row_has_no_issue PASSED      [ 82%]
+test_check_staff.py::test_accuracy_finds_unknown_unit_and_name_mismatch PASSED [ 86%]
+test_check_staff.py::test_accuracy_clean_units_have_no_issue PASSED      [ 89%]
+test_check_staff.py::test_timeliness_finds_stale_update PASSED           [ 93%]
+test_check_staff.py::test_timeliness_boundary_is_not_stale PASSED        [ 96%]
+test_check_staff.py::test_k_anonymity_returns_singleton_rows PASSED      [100%]
+
+============================= 29 passed in 0.04s ==============================
