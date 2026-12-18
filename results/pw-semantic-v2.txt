@@ -1,6 +1,8 @@
+COMMAND: $env:DEMO=demo-v2.html; npx playwright test -g "семантик локатор"
+ENV: Node v22.21.0; npm 10.9.4; Playwright 1.62.1; Chromium
 
 Running 1 test using 1 worker
 
-  ok 1 [chromium] › tests_pw\login.spec.ts:22:5 › семантик локатор — demo-v2.html (405ms)
+  ok 1 [chromium] › tests_pw\login.spec.ts:22:5 › семантик локатор — demo-v2.html (235ms)
 
-  1 passed (3.8s)
+  1 passed (1.6s)

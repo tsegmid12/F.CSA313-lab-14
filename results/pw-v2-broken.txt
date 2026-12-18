@@ -1,7 +1,10 @@
+COMMAND: $env:DEMO=demo-v2.html; npx playwright test -g "id локатор"
+ENV: Node v22.21.0; npm 10.9.4; Playwright 1.62.1; Chromium
+EXPECTED: TimeoutError because #loginBtn is absent
 
 Running 1 test using 1 worker
 
-  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html (10.3s)
+  x  1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html (10.1s)
 
 
   1) [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v2.html ──────────────────────────

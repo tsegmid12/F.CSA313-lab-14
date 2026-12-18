@@ -65,6 +65,15 @@ def test_completeness_clean_row_has_no_issue():
     assert check_completeness(rows_of(row())) == []
 
 
+def test_completeness_optional_empty_is_allowed_but_placeholder_is_not():
+    assert check_completeness(rows_of(row(ext_phone="", room=""))) == []
+    found = check_completeness(rows_of(row(ext_phone="0", room="мэдээлэл байхгүй")))
+    assert {(n, why) for n, why in found} == {
+        (2, "C1 ext_phone утгагүй"),
+        (2, "C1 room утгагүй"),
+    }
+
+
 def test_validity_finds_formats_and_future_hire():
     r = row(staff_id="10001", email="a@.com", ext_phone="123", room="32а",
             hire_date="2026-09-02", updated_at="2026/03/01")
@@ -115,6 +124,13 @@ def test_timeliness_finds_stale_update():
 
 def test_timeliness_boundary_is_not_stale():
     assert check_timeliness(rows_of(row(updated_at="2024-09-01"))) == []
+
+
+def test_timeliness_ignores_missing_and_malformed_dates():
+    assert check_timeliness(rows_of(
+        row(updated_at="-"),
+        row(staff_id="S10002", updated_at="2024/08/31"),
+    )) == []
 
 
 def test_k_anonymity_returns_singleton_rows():

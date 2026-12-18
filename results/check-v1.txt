@@ -1,1 +1,3 @@
+COMMAND: .\venv\bin\python.exe check_data.py users.csv
+ENV: Python 3.12.11; Windows; UTF-8 output
 Асуудал олдсонгүй

@@ -1,6 +1,8 @@
+COMMAND: $env:DEMO=demo-v1.html; npx playwright test -g "id локатор"
+ENV: Node v22.21.0; npm 10.9.4; Playwright 1.62.1; Chromium
 
 Running 1 test using 1 worker
 
-  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v1.html (404ms)
+  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v1.html (179ms)
 
-  1 passed (3.8s)
+  1 passed (1.8s)

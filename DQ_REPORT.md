@@ -1,47 +1,50 @@
-# Өгөгдлийн чанарын тайлан
+# Data Quality Report
 
-## Нийт дүгнэлт
+## Scope and method
 
-- Нийт мөр: 296
-- AS-OF огноо: 2026-09-01
-- Толь: `DATA_DICTIONARY.md`
-- Лавлах: `units.csv`
-- k-anonymity: `(unit_id, job_title, education)` хослолын 61 мөр ганц тааралтай
+- Source: `staff.csv` (296 data rows; file line numbers start at 2), `units.csv`, specification `DATA_DICTIONARY.md`.
+- Date basis: as-of `2026-09-01`; stale `updated_at` means strictly earlier than `2024-09-01`.
+- Score per metric: `100 × (N − unique rows with at least one violation in that metric) / N`, where `N=296`.
+- Target threshold: zero violating rows. The dictionary defines formats and date cutoff but no overall score threshold; zero is this report's operational target, not an ISO-mandated grade.
+- Empty required fields and placeholders are Completeness findings. Empty optional fields are allowed; non-empty placeholders are Completeness findings. These values are excluded from format/reference checks to avoid double counting.
 
-| Хэмжүүр | Дүрэм | Зөрчил | Жишээ мөр | Засах газар | Үндэслэл |
-|---|---|---:|---|---|---|
-| Uniqueness | U1: бүх талбараараа яг давхардсан мөр | 6 | 104, 165, 227, 242, 275, 292 | Эх системд / bulk import | Давхар объект нэг удаа тооллогдох, эсвэл хөрвүүлэлтийн үед давхарчлагдах эрсдэлтэй |
-| Uniqueness | U2: нэг staff_id өөр овог/нэртэй хүнтэй холбогдсон | 4 | 117, 144, 238, 241 | staff_id master record | Ижил ID нь нэг хүнтэй зурагдаж байх ёстой |
-| Completeness | C1: заавал талбар утгагүй буюу орлуулагч утгатай | 8 | 29, 56, 66, 69, 105, 141, 143, 160 | CSV export / портал | Заавал талбарын утга байхгүй |
-| Validity | V2: email формат буруу | 8 | 20, 72, 97, 113, 125, 151, 163, 270 | Portal / validation | Нэг email нь `локал@домэйн.tld` форматтай байх ёстой |
-| Validity | V5: огноо `YYYY-MM-DD` биш/хүчингүй | 2 | 58, 147 | Огноо оруулах UI / эх систем | Огнооны формат, сорт, хайлт тогтвортой биш болно |
-| Validity | V5/V6: огноо хүчингүй эсвэл hire_date as-of хойш | 2 | 295, 46, 274 | Огноо оруулах UI / эх систем | Огнооны утга хүчинтэй, as-of огнооноос хэтрээгүй байх ёстой |
-| Consistency | C2/C3: нэр илүү зай/зөвшөөрөгдөөгүй үсэг | 12 | 14, 38, 55, 74, 99, 100, 102, 118, 172, 186, 218, 262, 288 | Portal / нэрийн нэвтрүүлэлт | Нэр, хайлт, тайлан дахь бичлэгийн ялгаа үүснэ |
-| Consistency | C4/C5: job_title/education хяналттай жагсаалтаас гадуур | 6 | 76, 122, 130, 182, 225 | Dropdown / master list | Ангиллыг албан ёсны утгаар хадгалах ёстой |
-| Accuracy | A2: unit_name лавлах unit_id-н нэртэй таарахгүй | 5 | 36, 121, 149, 194, 231 | units.csv лавлах / export mapping | Нэгжийн лавлахтай шууд сугалахад алдаа гарна |
-| Timeliness | T1: updated_at 2024-09-01-с өмнө | 8 | 16, 21, 30, 191, 192, 256, 261, 282 | Updating workflow / CRM | Хуучирсан мэдээлэл шийдвэрийн үнэн зөв байдалд нөлөөлнэ |
+## Metric summary
 
-## Хүснэгтийн ангилал
+| Metric | Definition / fields | Violating rows | Score | Target / rating |
+|---|---|---:|---:|---|
+| Uniqueness | Exact full-row duplicate; `staff_id` reused for different surname/firstname | 10 | 96.6% | 0 / Remediation needed |
+| Completeness | Required fields missing or placeholder; placeholder in optional fields | 17 | 94.3% | 0 / Remediation needed |
+| Validity | ID, email, phone, room, date formats; hire date <= as-of | 14 | 95.3% | 0 / Remediation needed |
+| Consistency | Cyrillic name characters, extra spaces, controlled job-title/education lists | 18 | 93.9% | 0 / Remediation needed |
+| Accuracy | Exact `unit_id → unit_name` reference match | 5 | 98.3% | 0 / Remediation needed |
+| Timeliness | `updated_at < 2024-09-01` | 8 | 97.3% | 0 / Remediation needed |
 
-### Completeness
-- Мөр: 29, 56, 66, 69, 105, 141, 143, 160
-- Засах газрууд: export/template болон порталын required-field шалгалт
+## Rule findings and remediation
 
-### Validity
-- Мөр: 20, 46, 58, 72, 97, 113, 125, 147, 151, 163, 243, 270, 274, 295
-- Засах газрууд: email, огноо, staff_id, утас, өрөөний формат оруулах UI
+| Rule | Count | Example / affected file rows | Where to fix | Reason |
+|---|---:|---|---|---|
+| U1 — exact duplicate full row | 6 | 104, 165, 227, 242, 275, 292 | Source system or import/export pipeline | Same entity row is duplicated |
+| U2 — staff ID assigned to different names | 4 | 117, 144, 238, 241 | Staff master record / source system | An identifier must not represent multiple people |
+| C1 — required field missing/placeholder; optional placeholder | 17 | 29, 53, 56, 66, 69, 85, 91, 94, 105, 141, 143, 152, 160, 199, 219, 233, 259 | Source form/export; portal required-field and placeholder validation | Required data is absent; optional blanks remain allowed |
+| V2 — email format | 9 | 20, 72, 97, 113, 125, 151, 163, 243, 270 | Portal validation / source email field | One email must follow `local@domain.tld` |
+| V5 — date format or impossible date | 3 | 58, 147, 295 | Source date input / export normalization | Dates must be real `YYYY-MM-DD` dates |
+| V6 — hire date after as-of | 2 | 46, 274 | HR source record | Hire date cannot be after `2026-09-01` |
+| C2 — extra whitespace in names | 7 | 38, 55, 100, 102, 172, 218, 288 | Entry form / source name normalization | Spec prohibits leading, trailing, and repeated internal spaces |
+| C3 — Latin or disallowed characters in names | 6 | 14, 74, 99, 118, 186, 262 | Entry form / source record | Names must contain Cyrillic letters and optional hyphen only |
+| C4 — job title outside controlled list | 0 | None | Dropdown/master list preventive control | All supplied values match the controlled list |
+| C5 — education outside controlled list | 5 | 76, 122, 130, 182, 225 | Dropdown/master list / source record | Education must be exactly one of the three dictionary values |
+| A1 — unit ID absent from reference | 0 | None | Reference-table constraint preventive control | All supplied unit IDs exist in `units.csv` |
+| A2 — unit name mismatches reference | 5 | 36, 121, 149, 194, 231 | Source unit mapping / export join | Unit name must exactly match the ID's reference value |
+| T1 — update older than cutoff | 8 | 16, 21, 30, 191, 192, 256, 261, 282 | Source update workflow | Refresh stale records at their authoritative source |
 
-### Consistency
-- Мөр: 14, 38, 55, 74, 76, 99, 100, 102, 118, 122, 130, 172, 182, 186, 218, 225, 262, 288
-- Засах газрууд: нэр нормчлох, dropdown болон controlled vocabulary
+## Interpretation and limitations
 
-## Хувийн мэдээллийн эрсдэл
+Corrections should be made at the source system where possible, then propagated to exports and portals. Do not repair the supplied `staff.csv` or `units.csv` in place; this exercise detects defects rather than changing the fixture. The report counts rows, not individual rule hits, in each metric score. The full command output is `results/check_staff.txt`.
 
-Нэр болон email-ийг хассан ч `(unit_id, job_title, education)` хослол нь 61 мөрийг ганцаарчилсан тоймлолд хүргэж байна. Нээлттэй нийтлэхэд аль багануудыг хасах, аль ангиллыг ерөнхийлөх вэ гэдэг нь харгалзах ажил, нэгж, боловсролын эрсдэлийг багасгахад тусална:
+## K-anonymity and disclosure risk
 
-- `staff_id`, нэр, email, ext_phone, room-ыг хасах
-- Нэрийг шууд ил болгохоос бүрэн татгалзах
-- Нэгжийг тодорхой албадан бүлэг, салбар зэрэг ерөнхий ангилалд нэгтгэх
-- job_title-г профессор/багш/менежмент/дэмжлэг зэрэг жижиг бүлэгт ерөнхийлөх
-- education-г магиструудын аль нэг ангиллаар ерөнхийлөх, эсвэл шаардлагатай бол болгосон интервал ашиглах
-- Ганц таарал гардаг хослолуудыг илүү том ангилалд нэгтгэх буюу k>=5 дүрэм хэрэгжүүлэх
+For quasi-identifiers `(unit_id, job_title, education)`, the 296 rows produce 142 distinct combinations. There are 61 rows whose combination occurs once (`k=1`). Example singleton: file row 5 has `(U08, Менежер, Магистр)`; the combination `(U10, Ахлах мэргэжилтэн, Магистр)` occurs 5 times. Removing names and email addresses alone does not remove linkage risk. Generalize or suppress rare unit/title/education combinations and re-evaluate the groups before any disclosure; this calculation does not prove anonymity against other datasets.
+
+## AI comparison
+
+The current review compares the dictionary-derived U2, C1, V2, A2, and T1 rules against the implementation. All five produced zero findings in the first ten rows, so no issue can be inferred from that sample alone. Rule recommendations, differences, model metadata, and the lack of an earlier raw transcript are recorded in `prompts/ajil5.md`.

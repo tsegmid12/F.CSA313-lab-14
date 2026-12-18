@@ -20,7 +20,11 @@ def test_valid_email_accepts_matching_spec(email):
     [
         "student",
         "@example.edu",
+        "   @example.edu",
         "student@example",
+        "student@.example.com",
+        "student@example..com",
+        "student@example.",
         "student@@example.edu",
         "student@example.com,other@example.com",
         "student@test.com",

@@ -19,6 +19,18 @@ from collections import Counter
 from datetime import date
 
 AS_OF = date(2026, 9, 1)
+PLACEHOLDERS = {"-", "0", "байхгүй", "мэдээлэл байхгүй"}
+
+
+def _is_placeholder(value):
+    normalized = (value or "").strip().casefold()
+    return normalized in PLACEHOLDERS or (
+        "мэдээлэл" in normalized and "байх" in normalized
+    )
+
+
+def _is_missing(value):
+    return not (value or "").strip() or _is_placeholder(value)
 
 
 def load(path):
@@ -34,7 +46,7 @@ def check_uniqueness(rows):
     seen = set()
     staff_names = {}
     for n, r in rows:
-        key = tuple(r.values())
+        key = tuple(sorted(r.items()))
         if key in seen:
             found.append((n, "U1 яг ижил мөр"))
         seen.add(key)
@@ -55,16 +67,13 @@ def check_completeness(rows):
         "staff_id", "lastname", "firstname", "unit_id", "unit_name",
         "job_title", "education", "email", "hire_date", "updated_at",
     )
-    placeholders = {"", "-", "0", "мэдээлэл байхгүй", "байхгүй"}
     found = []
     for n, r in rows:
-        for field in required:
-            value = (r.get(field) or "").strip()
-            normalized = value.lower()
-            is_placeholder = normalized in placeholders
-            if "мэдээлэл" in normalized and "байх" in normalized:
-                is_placeholder = True
-            if is_placeholder:
+        for field, raw_value in r.items():
+            value = (raw_value or "").strip()
+            if field in required and _is_missing(value):
+                found.append((n, f"C1 {field} утгагүй"))
+            elif field not in required and value and _is_placeholder(value):
                 found.append((n, f"C1 {field} утгагүй"))
     return found
 
@@ -72,17 +81,12 @@ def check_completeness(rows):
 # ------------------------------------------------------------------ Validity
 def check_validity(rows):
     found = []
-    placeholders = {"", "-", "0", "мэдээлэл байхгүй", "байхгүй"}
     email_re = re.compile(r"^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$")
     room_re = re.compile(r"^\d{3}[а-яөүё]?$")
     date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
     def present(value):
-        value = (value or "").strip()
-        normalized = value.lower()
-        return value not in placeholders and not (
-            "мэдээлэл" in normalized and "байх" in normalized
-        )
+        return not _is_missing(value)
 
     for n, r in rows:
         staff_id = (r.get("staff_id") or "").strip()
@@ -133,7 +137,7 @@ def check_consistency(rows):
         for field in ("lastname", "firstname"):
             value = r.get(field) or ""
             stripped = value.strip()
-            if not stripped or stripped == "-" or stripped == "0":
+            if _is_missing(stripped):
                 continue
             if value != stripped or re.search(r"\s{2,}", value):
                 found.append((n, f"C2 {field} илүү зай"))
@@ -141,11 +145,11 @@ def check_consistency(rows):
                 found.append((n, f"C3 {field} латин/зөвшөөрөгдөөгүй үсэг"))
 
         job_title = (r.get("job_title") or "").strip()
-        if job_title and job_title not in job_titles:
+        if not _is_missing(job_title) and job_title not in job_titles:
             found.append((n, "C4 job_title хяналттай жагсаалтаас гадуур"))
 
         education = (r.get("education") or "").strip()
-        if education and education not in educations:
+        if not _is_missing(education) and education not in educations:
             found.append((n, "C5 education хяналттай жагсаалтаас гадуур"))
     return found
 
@@ -156,9 +160,9 @@ def check_accuracy(rows, units):
     for n, r in rows:
         unit_id = (r.get("unit_id") or "").strip()
         unit_name = (r.get("unit_name") or "").strip()
-        if unit_id and unit_id not in units:
+        if not _is_missing(unit_id) and unit_id not in units:
             found.append((n, "A1 unit_id лавлахад байхгүй"))
-        elif unit_id and unit_name and units.get(unit_id) != unit_name:
+        elif not _is_missing(unit_id) and not _is_missing(unit_name) and units.get(unit_id) != unit_name:
             found.append((n, "A2 unit_name лавлахтай таарахгүй"))
     return found
 
@@ -167,9 +171,10 @@ def check_accuracy(rows, units):
 def check_timeliness(rows):
     stale_before = date(2024, 9, 1)
     found = []
+    date_re = re.compile(r"^\d{4}-\d{2}-\d{2}$")
     for n, r in rows:
         value = (r.get("updated_at") or "").strip()
-        if not value:
+        if _is_missing(value) or not date_re.fullmatch(value):
             continue
         try:
             updated = date.fromisoformat(value)
@@ -217,4 +222,6 @@ def run(staff_path, units_path):
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit("Хэрэглээ: python3 check_staff.py staff.csv units.csv")
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     run(sys.argv[1], sys.argv[2])

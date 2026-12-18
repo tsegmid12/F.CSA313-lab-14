@@ -9,6 +9,7 @@ EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 def check_data(path):
     issues = []
     seen_emails = set()
+    seen_records = set()
 
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -17,6 +18,14 @@ def check_data(path):
         issues.append("Файлд өгөгдлийн мөр алга")
 
     for line_no, row in enumerate(rows, start=2):
+        record = tuple((field, row.get(field, "")) for field in (
+            "name", "email", "age", "country", "role"
+        ))
+        if record in seen_records:
+            issues.append(f"Мөр {line_no}: бүрэн мөр давхардсан")
+        else:
+            seen_records.add(record)
+
         for field in ("name", "email", "age", "country", "role"):
             if not (row.get(field) or "").strip():
                 issues.append(f"Мөр {line_no}: {field} хоосон")

@@ -1,6 +1,9 @@
+COMMAND: $env:DEMO=demo-v2.html; npx playwright test -g "self-healing"
+ENV: Node v22.21.0; npm 10.9.4; Playwright 1.62.1; Chromium
+SELECTOR: button.btn.btn-primary, #loginBtn
 
 Running 1 test using 1 worker
 
-  ok 1 [chromium] › tests_pw\login.spec.ts:17:5 › AI self-healing: button primary class — demo-v2.html (151ms)
+  ok 1 [chromium] › tests_pw\login.spec.ts:17:5 › AI self-healing: button primary class — demo-v2.html (188ms)
 
-  1 passed (1.5s)
+  1 passed (1.8s)

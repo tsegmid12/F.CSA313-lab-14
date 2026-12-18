@@ -1,135 +1,155 @@
-# Лаборатори №14: AI-д суурилсан чанарын баталгаа
+# Lab 14 — AI-assisted Software Quality Assurance
 
-## Суралцагчийн мэдээлэл
+## 1. Зорилго
+
+R1–R5 шаардлагын тест дизайн, Python unit tests, Playwright locator tests, synthetic data validation, ISO/IEC 25012-аас сонгосон зургаан data-quality хэмжүүрийг хэрэгжүүлж шалгав. `staff.csv`, `units.csv`, `DATA_DICTIONARY.md` эх файлууд өөрчлөгдөөгүй.
+
+## 2. Суралцагч ба хэрэгслийн хувилбар
 
 - Овог нэр: Э.Цэгмид
 - Оюутны код: B232270107
-- Python: 3.12.11
-- pytest: 9.2.0
-- Node.js: v22.21.0
+- Python: 3.12.11; pytest: 9.2.0
+- Node.js: v22.21.0; npm: 10.9.4
 - Playwright: 1.62.1
 
 ```text
-Python 3.12.11
-pytest 9.2.0
-v22.21.0
-Version 1.62.1
+python3 --version          Python 3.12.11
+pytest --version           pytest 9.2.0
+node -v                    v22.21.0
+npx playwright --version   Version 1.62.1
 ```
 
-## Ажил 1: Шаардлага → тест кейс
+`pytest` нь энэ гаралтад төслийн virtual environment-ийн executable-ээр ажилласан.
 
-Энэ ажлын 14 тест кейсийг [test-cases.md](test-cases.md)-д бүртгэв.
+## 3. Repository бүтэц
 
-| Үйлдэл | Тоо | Шалтгаан |
-|---|---:|---|
-| Хэрэгтэй functional/negative/boundary/security кейс | 14 | R1-R5-ийн нэг эсвэл хэд хэдэн шаардлагыг шууд хамарна |
-| Нэмэлт нь шаардлагад холбогдохгүй | 0 | Бүх кейс шаардлагатай холбоотой |
-
-AI prompt болон сануулсан саналуудын нэгтгэлийг [prompts/ajil1.md](prompts/ajil1.md)-д хадгалав. SQL injection, тодорхойгүй role-д суурилсан, түгжээгүй хугацаанд тогтоогдохгүй кейсүүдийг шаардлагад холбогдсон hypothesis болгон шүүж хассан.
-
-## Ажил 2: Код → нэгжийн тест
-
-[tests_ai/test_validators.py](tests_ai/test_validators.py)-д спецификацийн дагуу email/password тестүүдийг нэмэв. Эхний унасан гаралт [results/pytest-ai-before.txt](results/pytest-ai-before.txt)-д 4 email хүлээлт унасан. Кодын оруулгагүйгээр [tests_ai_code_only/test_validators_code_only.py](tests_ai_code_only/test_validators_code_only.py)-д ижил 4 алдаа давтаж гарсан; харагдах үр дүн [results/pytest-ai-code-only.txt](results/pytest-ai-code-only.txt)-д хадгалагдсан.
-
-Зөрүүгийн шийдвэр:
-
-| Тест | Юуг шалгасан | Шийдвэр | Үндэслэл |
-|---|---|---|---|
-| `@example.edu` | Хоосон local хэсэг | Кодын алдаа | Спецификац: local хэсэг хоосон биш |
-| `student@example` | Domain-д цэг байхгүй | Кодын алдаа | Спецификац: domain-д дор хаяж нэг цэг |
-| `student@@example.edu` | Нэгээс олон `@` | Кодын алдаа | Спецификац: яг нэг `@` |
-| `student@example.com,other@example.com` | Нэг нүдэнд олон email | Кодын алдаа | Хажуугийн агуулгыг нэг email хэлбэрээр олгох ёстой |
-
-Зассан [validators.py](validators.py)-д exact one `@`, non-empty local хэсэг, домэйны цэгийн дүрмийг нэмж, бүх тест [results/pytest-ai-after.txt](results/pytest-ai-after.txt)-д 14/14 ногоон болгов.
-
-## Ажил 3: Self-healing ба семантик локатор
-
-[login.spec.ts](tests_pw/login.spec.ts)-д ID, AI self-healing болон semantic локаторын гурван төрлийн тест орсон.
-
-| Баталгаа | Гаралт |
+| Зам | Агуулга |
 |---|---|
-| [results/pw-v1.txt](results/pw-v1.txt) | demo-v1: 1 passed |
-| [results/pw-v2-broken.txt](results/pw-v2-broken.txt) | demo-v2: TimeoutError, `#loginBtn` олдсонгүй |
-| [results/pw-v2-healed.txt](results/pw-v2-healed.txt) | AI санал `button.btn.btn-primary, #loginBtn`: 1 passed |
-| [results/pw-semantic-v1.txt](results/pw-semantic-v1.txt) | `getByRole` demo-v1: 1 passed |
-| [results/pw-semantic-v2.txt](results/pw-semantic-v2.txt) | `getByRole` demo-v2: 1 passed |
+| `validators.py`, `tests_ai/` | Ажил 2 specification болон unit tests |
+| `tests_ai_code_only/` | Code-only харьцуулалтын tests |
+| `tests_pw/`, `demo-v*.html` | ID, self-healing, semantic locator tests, fixtures |
+| `users.csv`, `users-bad.csv`, `check_data.py`, `test_check_data.py` | Synthetic data checker ба tests |
+| `staff.csv`, `units.csv`, `DATA_DICTIONARY.md` | Өөрчлөлтгүй Ажил 5 эх өгөгдөл/spec |
+| `check_staff.py`, `test_check_staff.py`, `DQ_REPORT.md` | DQ дүрэм, tests, тайлан |
+| `prompts/`, `results/` | Provenance тэмдэглэл, бодитоор ажиллуулсан output |
+| `requirements.txt`, `pyproject.toml` | Python dependency ба pytest тохиргоо |
+| `package.json`, `package-lock.json`, `playwright.config.ts` | Node dependency ба Playwright тохиргоо |
 
-AI-н class fallback эвдэрсэн DOM-д хурдан засвар өгч боловч CSS class нь UI redesign-д өөрчлөгдөж болно. Semantic role + accessible name нь v1/v2 хоёрын оршин тогтноход илүү хүчтэй тул урьдчилан сэргийлэхийн хувьд дээр.
+`.gitignore` нь `venv/`, `.venv/`, `node_modules/`, cache, Playwright output, `.docx`, `starter.zip`-ийг хасна. `package-lock.json` ignore хийгдээгүй.
 
-## Ажил 4: Synthetic өгөгдөл ба чанарын скрипт
+## 4. Ажил 1 — Test case generation
 
-[users.csv](users.csv)-д 20 synthetic хэрэглэгч, PIIгүй, давхардалгүй, 1-119 насны мөрүүд үүсгэв. [users-bad.csv](users-bad.csv)-д давхардал, буруу email, age=200, хоосон name/country/role, age=-1 болон буруу email-ийг санаатай суулгав. Өөрийн бичсэн [check_data.py](check_data.py) эдгээрийг олж, мөрийн дугаартай хэд хэдэн асуудлыг [results/check-bad.txt](results/check-bad.txt)-д хэвлэв.
+[test-cases.md](test-cases.md)-д R1–R5-тай холбоотой яг 14 давхардалгүй кейс, type, preconditions, steps, test data, expected result байна. AI-ийн энэ засварын session-д гарсан prompt/хариу [prompts/ajil1.md](prompts/ajil1.md)-д; өмнөх session-ийн түүхий transcript `Not available`. Бүртгэлгүй хэрэглэгчийн яг response, email-ийн формат, R3 түгжээний үргэлжлэх хугацаа шаардлагад бүрэн тодорхойгүй тул тодруулах зүйл гэж ялгасан.
 
-Эхний [users.csv](users.csv)-д цэвэр: [results/check-v1.txt](results/check-v1.txt) нь `Асуудал олдсонгүй` гэж гарлаа. Prompt-ын эхний ба сайжруулсан хувилбарыг [prompts/ajil4.md](prompts/ajil4.md)-д бүртгэв.
+## 5. Ажил 2 — AI testing ба validation
 
-## Ажил 5: Өгөгдлийн чанар
+[tests_ai/test_validators.py](tests_ai/test_validators.py)-ийн анхны 14 тестийн baseline **4 failed, 10 passed** байсан. Code-only suite мөн адил дөрвөн failure үзүүлсэн. Эдгээр нь гурван үндсэн зөрүүг илрүүлсэн: `@` яг нэг байх, local part хоосон биш байх, domain-д dot байх; олон email-ийн жишээ exact-one-`@` дүрмээр баригдсан.
 
-[check_staff.py](check_staff.py)-д Уникаль байдал, бүрэн байдал, хүчинтэй байдал, тогтвортой байдал, үнэн зөв байдал, цаг үеийн чанарын дүрмүүдийг гүйцээв. [test_check_staff.py](test_check_staff.py)-д хэмжүүр бүрд зөрчил илрүүлэх болон false positive байхгүйг шалгах тестүүд орсон.
+| Failure input | Шалгасан зүйл | Шийдвэр / үндэслэл |
+|---|---|---|
+| `@example.edu` | Empty local part | Кодын алдаа; specification local part шаардана |
+| `student@example` | Domain dot байхгүй | Кодын алдаа; domain-д dot шаардана |
+| `student@@example.edu` | `@` хоёр | Кодын алдаа; яг нэг `@` шаардана |
+| `student@example.com,other@example.com` | Нэг cell-д олон email | Кодын алдаа; хоёр дахь `@`-аар баригдана |
 
-### Дүрмийн кодын хураангуй
+Өргөтгөсөн edge cases whitespace-only local болон хоосон domain label-ийг хамарсан. Одоогийн AI suite: **18 passed**. Өмнөх `d0867b4` commit эдгээр нөхцөлийг хамтад нь агуулж байсан; history-г rewrite хийгээгүй. Дараа нь тус тусад нь `6a86034` (exactly one `@`), `8f7460b` (non-empty local part), `8b55874` (valid dotted domain) validator-only commits нэмэгдсэн.
 
-| Код | Дүрэм | Хэмжүүр | Зөрчилтэй мөрийн тоо |
-|---|---|---|---:|
-| U1 | Бүх талбараараа бүхэлдээ яг давхардсан мөрийн доод хуулбар | Uniqueness | 6 |
-| U2 | Нэг staff_id өөр овог/нэртэй хүнтэй холбоотой доод мөр | Uniqueness | 4 |
-| C1 | `staff_id`, `lastname`, `firstname`, `unit_id`, `unit_name`, `job_title`, `education`, `email`, `hire_date`, `updated_at` утгагүй эсвэл орлуулагч утгатай | Completeness | 8 |
-| C2 | Нэрийн эхэнд/төгсгөлд илүү зай эсвэл дотор илүү зайтай | Consistency | 6 |
-| C3 | Нэр кирилл үсэгээс гадна латин үсэг/зөвшөөрөгдөөгүй тэмдэгт агуулсан эсвэл зайны дүрмийг зөрчсөн | Consistency | 6 |
-| C4 | job_title хяналттай жагсаалтаас гадуур | Consistency | 3 |
-| C5 | education хяналттай жагсаалтаас гадуур | Consistency | 3 |
-| V1 | staff_id `S` + 5 орон форматтай биш | Validity | 0 |
-| V2 | Нэг энгийн `локал@домэйн.tld` формат биш email | Validity | 8 |
-| V3 | ext_phone тогтмол 4 орон биш эсвэл текстэд тоо бус тэмдэгт орсон | Validity | 0 |
-| V4 | room 3 оронтой тоо, хажууд нэг кирилл жижиг үсэгтэй формат биш | Validity | 0 |
-| V5 | Огноо `YYYY-MM-DD` формат/хүчингүй огноо биш | Validity | 4 |
-| V6 | hire_date as-of огноо (`2026-09-01`) хоёроос хойш | Validity | 2 |
-| A1 | unit_id лавлахад байхгүй | Accuracy | 0 |
-| A2 | unit_name unit_id-ийн лавлах нэртэй яг таарахгүй | Accuracy | 5 |
-| T1 | updated_at `2024-09-01`-ээс өмнө | Timeliness | 8 |
+## 6. Ажил 3 — Playwright locator testing
 
-### ДҮГНЭЛТ
+[tests_pw/login.spec.ts](tests_pw/login.spec.ts) нь ID, CSS self-healing, semantic role/name locator-ийг шалгана. v2 дээр `#loginBtn` 10 секундийн `TimeoutError` өгсөн; CSS class locator v2-д ногоон болсон; `getByRole('button', { name: 'Нэвтрэх' })` v1 болон v2 дээр ногоон.
 
-| Хэмжүүр | Зөрчилтэй мөр | Оноо |
-|---|---:|---:|
-| Uniqueness | 10 | 96.6% |
-| Completeness | 8 | 97.3% |
-| Validity | 14 | 95.3% |
-| Consistency | 18 | 93.9% |
-| Accuracy | 5 | 98.3% |
-| Timeliness | 8 | 97.3% |
+| Evidence | Бодит үр дүн |
+|---|---|
+| [pw-v1.txt](results/pw-v1.txt) | v1 ID locator: 1 passed |
+| [pw-v2-broken.txt](results/pw-v2-broken.txt) | v2 ID locator: TimeoutError |
+| [pw-v2-healed.txt](results/pw-v2-healed.txt) | v2 self-healing CSS locator: 1 passed |
+| [pw-semantic-v1.txt](results/pw-semantic-v1.txt) | v1 semantic locator: 1 passed |
+| [pw-semantic-v2.txt](results/pw-semantic-v2.txt) | v2 semantic locator: 1 passed |
 
-Бүрэн output нь [results/check_staff.txt](results/check_staff.txt)-д хадгалагдсан.
+CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic role ба accessible name нь туршсан хоёр DOM хувилбарт тогтвортой ажилласан.
 
-### Тест баталгаажуулалт
+## 7. Ажил 4 — Synthetic data
 
-```text
-29 passed
+[users.csv](users.csv) 20 synthetic мөртэй бөгөөд `example.test` ашигласан. [users-bad.csv](users-bad.csv) duplicate record/email, буруу email, age=200/-1, хоосон name/country/role агуулдаг. [check_data.py](check_data.py) эдгээрийг мөрийн дугаартай илрүүлдэг; [test_check_data.py](test_check_data.py)-д муу өгөгдлийг илрүүлэх, цэвэр өгөгдлийг зөвшөөрөх хоёр тест бий. Цэвэр эхний датасет `Асуудал олдсонгүй`; v2 regeneration ажиллуулаагүй бөгөөд энэ талаар [prompts/ajil4.md](prompts/ajil4.md)-д тэмдэглэсэн. Өмнөх generation transcript `Not available`.
+
+## 8. Ажил 5 — Data Quality metrics
+
+Нийт `N=296` мөр. Оноо: `100 × (N − тухайн хэмжүүрт зөрчилтэй unique мөр) / N`. Threshold: 0 зөрчилтэй мөр; энэ бол тайлангийн зорилтот босго бөгөөд DATA_DICTIONARY-д албан ёсны score threshold заагаагүй. Бүх хэмжүүр зөрчилтэй мөртэй тул эх өгөгдөлд засвар шаардлагатай.
+
+| Metric | Тодорхойлолт, талбар | Зөрчилтэй мөр | Оноо | Үнэлгээ |
+|---|---|---:|---:|---|
+| Uniqueness | Бүх баганын яг давхардал, staff_id/lastname/firstname зөрчил | 10 | 96.6% | Засвар шаардлагатай |
+| Completeness | Шаардлагатай хоосон/placeholder, optional placeholder | 17 | 94.3% | Засвар шаардлагатай |
+| Validity | ID, email, phone, room, date format; hire_date as-of | 14 | 95.3% | Засвар шаардлагатай |
+| Consistency | Нэрийн кирилл үсэг/зай, job_title, education | 18 | 93.9% | Засвар шаардлагатай |
+| Accuracy | `unit_id → unit_name` лавлахын яг тааралт | 5 | 98.3% | Засвар шаардлагатай |
+| Timeliness | `updated_at < 2024-09-01` | 8 | 97.3% | Засвар шаардлагатай |
+
+### Rule ID ба эх кодын мөр
+
+| Rule ID | Тайлбар | Source file | Line | Metric | Давхар тооллын хяналт |
+|---|---|---|---:|---|---|
+| U1 | Бүх талбар ижил бол доод мөр | `check_staff.py` | 51 | Uniqueness | U2 тусдаа шалгалт |
+| U2 | staff_id ижил, овог/нэр өөр бол доод мөр | `check_staff.py` | 58 | Uniqueness | Яг ижил мөрийн U1-ээс тусдаа |
+| C1 | Required empties/placeholders; optional placeholders | `check_staff.py` | 75, 77 | Completeness | Placeholder формат шалгалтад skip |
+| V1–V4 | Staff ID, email, phone, room формат | `check_staff.py` | 94, 98, 102, 106 | Validity | Missing үед формат шалгахгүй |
+| V5 | Огнооны формат ба бодит огноо | `check_staff.py` | 113, 118 | Validity | Буруу огноог T1-д давхар тоолохгүй |
+| V6 | Hire date as-of-оос хойш | `check_staff.py` | 121 | Validity | Зөвхөн hire_date-д хамаарна |
+| C2/C3 | Нэрийн зай / латин эсвэл хориотой тэмдэг | `check_staff.py` | 143, 145 | Consistency | Зай ба тэмдэгтийн шалтгаан тусдаа |
+| C4/C5 | Job title/education controlled list | `check_staff.py` | 149, 153 | Consistency | Missing утгыг алгасна |
+| A1/A2 | Unit ID лавлахад байх, нэр яг тохирох | `check_staff.py` | 164, 166 | Accuracy | Placeholder утгууд Accuracy-д давхардахгүй |
+| T1 | `updated_at` strict cutoff-оос өмнө | `check_staff.py` | 184 | Timeliness | Missing/malformed date-г алгасна |
+
+Бүрэн мөрийн жагсаалт [results/check_staff.txt](results/check_staff.txt), засах газар ба үндэслэл [DQ_REPORT.md](DQ_REPORT.md)-д. Эхний 10 мөрөнд U2/C1/V2/A2/T1 болон бусад хэмжүүрээс зөрчил 0; AI-ийн одоогийн review ба хэрэгжүүлэлтийн харьцуулалт [prompts/ajil5.md](prompts/ajil5.md)-д байна.
+
+## 9. K-anonymity
+
+`unit_id + job_title + education` нь 142 ялгаатай quasi-identifier бүлэг үүсгэж, 61 мөр ганц гишүүнтэй (`k=1`). Жишээ singleton: мөр 5 `(U08, Менежер, Магистр)`; давтагдсан жишээ `(U10, Ахлах мэргэжилтэн, Магистр)` — 5 гишүүн. Нэр/email арилгах нь дангаараа anonymity баталгаа биш. Энэ хэмжүүр бусад эх сурвалжтай холбох эрсдэлийг үнэлээгүй.
+
+## 10. AI provenance
+
+| Ажил | Бүтээгдэхүүн/model | Хадгалсан нотолгоо | Хязгаарлалт |
+|---|---|---|---|
+| 1 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн review prompt/response `prompts/ajil1.md` | Өмнөх raw transcript Not available |
+| 2 | Copilot SDK in VS Code / өмнөх session `mai-code-2-flash` | Test artifact, review `prompts/ajil2.md` | Raw transcript Not available |
+| 3 | Copilot SDK in VS Code / өмнөх session `mai-code-2-flash` | Locator review `prompts/ajil3.md` | Өмнөх raw transcript Not available |
+| 4 | Copilot SDK in VS Code / өмнөх session `mai-code-2-flash` | Dataset artifact `users.csv`, notes `prompts/ajil4.md` | Raw transcript Not available; v2 ажиллуулаагүй |
+| 5 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн sample review `prompts/ajil5.md` | Загварын build/version Not available |
+
+Model build/version байхгүй үед таамаглаж бөглөөгүй. Checker, тестийн шийдвэр, тайланг хүн хянаж, ажиллуулсан.
+
+## 11. Шинэ орчинд ажиллуулах
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest -v
+npm ci
+npx playwright install chromium
+npx playwright test
+.\.venv\Scripts\python.exe check_staff.py staff.csv units.csv
+.\.venv\Scripts\python.exe check_data.py users-bad.csv
+.\.venv\Scripts\python.exe check_data.py users.csv
 ```
 
-Дэлгэрэнгүй үр дүн: [results/pytest-final.txt](results/pytest-final.txt).
+## 12. Бодит үр дүн
 
-### k-anonymity
+- pytest: **37 passed**; AI validator suite: **18 passed**.
+- Playwright default suite (v1): **3 passed**; v2 broken locator: `TimeoutError`.
+- `users-bad.csv`: duplicate row/email, invalid email, out-of-range ages, missing fields илэрсэн.
+- `users.csv`: `Асуудал олдсонгүй`.
+- Staff: 296 мөр; Completeness 17 зөрчилтэй мөр; k=1 singleton 61.
+- `npm ci`: амжилттай; audit-аар 0 vulnerability.
+- State-specific command/environment/output-ууд `results/` дотор хадгалагдсан.
 
-`(unit_id, job_title, education)` хослолын чанарын хувьд ГАНЦХАН мөрт таарсан **61 мөр** байна.
+## 13. Дүгнэлт
 
-Нэр болон email-ийг хасах нь хангалтгүй; тухайн хослол нь мэргэжил, боловсрол, нэгжийн мэдээлэлээр хүнээцэх боломжтой. Дэлгэрэнгүй аюулгүй байдлын дүгнэлт: [DQ_REPORT.md](DQ_REPORT.md).
-
-### AI-тай харьцуулалт
-
-DATA_DICTIONARY.md болон staff.csv-ийн эхний 10 мөрийг AI-д өгсөн байхад үүссэн дүрмийг тэмдэглэх хариу баримт одоогийн репод бүрэн байхгүй. Уг харьцуулалтыг дуусгахын тулд AI-аас эхний 10 мөрөөс дүрмийн кодтай жагсаалт үүсгэн, толинд байгаа U2/C1/V2/A2/T1 дүрэмтэй мөрээр мөрөөр харьцуулж, олдохгүй дүрмийг тусад нь тэмдэглэх хэрэгтэй.
-
-## Өгөгдлийн чанарын тайлан
-
-[DQ_REPORT.md](DQ_REPORT.md)-д бүх хэмжээ, жишээ мөр, засах газар болон үндэслэл орсон.
-
-## Дүгнэлт
-
-Ажил 5-д тольгоос дүрэм гаргаж, код болон test fixture-д холбосон нь хамгийн тод нотолгоотой болсон.
-AI шаардлага, доголдол болон local/edge кейсүүдийг олон хурдан бодож гаргахад хамгийн их тусалсан.
-Ажил 2-д AI test generation нь хүлээж байсан дөрвөн email bug-г эмпирик зөв шалгах боловч password/кейс сонголтыг хүний давхар шалгалтаар батлав.
-Ажил 3-д semantic локатор нь DOM redesign-д ID/self-healing-аас илүү тогтвортой байсан.
-Ажил 4-д synthetic PIIгүй dataset, bad dataset, row-wise checker-г хүн бүртгэж, prompt-ын хоёр хувилбарт ялгааг шинжилсэн.
-Ажил 1-д шаардлагад холбогдохгүй аюулгүй байдлын таамаглал, зорилтгүй UI behavior-ийг хүний шүүлтээр хассан.
-k-anonymity тооцоо 61 ганц тааралтай мөрийг илрүүлж, нэр/email хасах нь хангалтгүй болохыг харуулсан.
-`staff.csv`, `units.csv`, `DATA_DICTIONARY.md` нь өөрчлөгдөөгүй; тэдгээрийг source-of-truth гэж баримталсан.
-"AI үүсгэнэ — та шалгана" зарчимд AI-ийн саналыг hypothesis гэж авч, тест, runtime болон дүрмийн мөрөөр нотлох ёстой.
+AI хамгийн их тус болсон хэсэг нь email-ийн specification/code зөрүүг тестээр ил гаргах, locator хувилбарууд санал болгох байв.
+Хамгийн бага тус болсон хэсэг нь өмнөх ажлуудын түүхий AI transcript байхгүйгээс provenance-ийг батлах боломжгүй байсан явдал юм.
+Validator-ын baseline дөрвөн failure нь хоосон local part, domain dot байхгүй, хоёр `@` гэсэн гурван үндсэн зөрүүг илрүүлэв.
+Олон email-ийн failure нь тусдаа дүрэм биш, яг нэг `@` шаардлагын давхар нотолгоо байв.
+CSS class locator туршилтаар ажилласан ч class өөрчлөгдвөл эвдрэх эрсдэлтэй тул semantic locator илүү найдвартай сонголт боллоо.
+Энэ CSS-ийн сул тал нь AI-ийн бодит алдаа байсан эсэхийг түүхий transcript байхгүй тул баталж чадахгүй.
+Bad synthetic fixture checker-ийн алдааны илрүүлэлтийг харуулсан боловч хоёр дахь regeneration хувилбарыг ажиллуулаагүй.
+DQ босго нь тайлангийн operational target бөгөөд албан ёсны dictionary threshold биш; singleton бүлгүүд quasi-identifier-ийн эрсдэлийг харууллаа.
+Ажлын байранд AI-г тест/кодын draft гаргуулахад ашиглаж, инженер шаардлагад тулгаж, бодитоор ажиллуулж, эрсдэл ба нотолгоог шалгасны дараа л merge/release зөвшөөрөх нь тохиромжтой.
