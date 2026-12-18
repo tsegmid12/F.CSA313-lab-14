@@ -1,0 +1,8 @@
+Мөр 3: email=ailana1@example.test давхардсан
+Мөр 4: email=batbayar2@invalid — формат буруу
+Мөр 4: age=200 — мужаас гадуур
+Мөр 5: name хоосон
+Мөр 5: country хоосон
+Мөр 6: role хоосон
+Мөр 6: email=not-an-email — формат буруу
+Мөр 6: age=-1 — мужаас гадуур

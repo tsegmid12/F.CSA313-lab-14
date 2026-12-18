@@ -1,0 +1,6 @@
+name,email,age,country,role
+Айлана,ailana1@example.test,24,Монгол,Engineer
+Айлана,ailana1@example.test,24,Монгол,Engineer
+Батбаяр,batbayar2@invalid,200,Монгол,Analyst
+,su3@example.test,28,,Manager
+Сүх,not-an-email,-1,Монгол,
