@@ -1,0 +1,113 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- C:\4A\F.CSA313-lab-14\venv\bin\python.exe
+cachedir: .pytest_cache
+rootdir: C:\4A\F.CSA313-lab-14
+configfile: pyproject.toml
+collecting ... collected 14 items
+
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_accepts_matching_spec[student@example.edu] PASSED [  7%]
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_accepts_matching_spec[student+lab@university.edu] PASSED [ 14%]
+tests_ai_code_only/test_validators_code_only.py::test_valid_email_accepts_matching_spec[student_name@sub.example.edu] PASSED [ 21%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student] PASSED [ 28%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[@example.edu] FAILED [ 35%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@example] FAILED [ 42%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@@example.edu] FAILED [ 50%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@example.com,other@example.com] FAILED [ 57%]
+tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@test.com] PASSED [ 64%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[short-weak] PASSED [ 71%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[abcdefgh-medium] PASSED [ 78%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[12345678-medium] PASSED [ 85%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[Passw0rd-strong] PASSED [ 92%]
+tests_ai_code_only/test_validators_code_only.py::test_password_strength[A1234567-strong] PASSED [100%]
+
+================================== FAILURES ===================================
+________________ test_invalid_email_is_rejected[@example.edu] _________________
+
+email = '@example.edu'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "student",
+            "@example.edu",
+            "student@example",
+            "student@@example.edu",
+            "student@example.com,other@example.com",
+            "student@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@example.edu')
+
+tests_ai_code_only\test_validators_code_only.py:30: AssertionError
+_______________ test_invalid_email_is_rejected[student@example] _______________
+
+email = 'student@example'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "student",
+            "@example.edu",
+            "student@example",
+            "student@@example.edu",
+            "student@example.com,other@example.com",
+            "student@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('student@example')
+
+tests_ai_code_only\test_validators_code_only.py:30: AssertionError
+____________ test_invalid_email_is_rejected[student@@example.edu] _____________
+
+email = 'student@@example.edu'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "student",
+            "@example.edu",
+            "student@example",
+            "student@@example.edu",
+            "student@example.com,other@example.com",
+            "student@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('student@@example.edu')
+
+tests_ai_code_only\test_validators_code_only.py:30: AssertionError
+____ test_invalid_email_is_rejected[student@example.com,other@example.com] ____
+
+email = 'student@example.com,other@example.com'
+
+    @pytest.mark.parametrize(
+        "email",
+        [
+            "student",
+            "@example.edu",
+            "student@example",
+            "student@@example.edu",
+            "student@example.com,other@example.com",
+            "student@test.com",
+        ],
+    )
+    def test_invalid_email_is_rejected(email):
+>       assert is_valid_email(email) is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('student@example.com,other@example.com')
+
+tests_ai_code_only\test_validators_code_only.py:30: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[@example.edu]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@example]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@@example.edu]
+FAILED tests_ai_code_only/test_validators_code_only.py::test_invalid_email_is_rejected[student@example.com,other@example.com]
+======================== 4 failed, 10 passed in 0.06s =========================
