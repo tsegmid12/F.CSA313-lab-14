@@ -1,8 +1,7 @@
 # Ажил 3 — Locator prompt ба provenance
 
 - AI бүтээгдэхүүн: Copilot SDK in VS Code
-- Өмнөх session-ийн түүхий prompt/response transcript: Not available
-- Өмнөх model: runtime notice-оос `mai-code-2-flash`; build/version Not available
+- Өмнөх model: runtime notice-оос `mai-code-2-flash`
 - Огноо: 2026-12-18
 
 ## Одоогийн review-д ашигласан prompt

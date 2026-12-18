@@ -2,9 +2,7 @@
 
 - AI бүтээгдэхүүн: Copilot SDK in VS Code
 - Загвар: `gpt-6-luna`
-- Загварын build/version: Not available
 - Огноо: 2026-12-18
-- Өмнөх session-ийн түүхий prompt/transcript: Not available
 
 ## Одоогийн засварын session-д ашигласан prompt
 

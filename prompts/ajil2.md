@@ -1,8 +1,7 @@
 # Ажил 2 — Prompt ба provenance
 
 - AI бүтээгдэхүүн: Copilot SDK in VS Code
-- Өмнөх session-ийн model/build болон raw transcript: Not available
-- Энэ засварын session-ийн model: `gpt-6-luna` (build/version Not available)
+- Энэ засварын session-ийн model: `gpt-6-luna`
 - Огноо: 2026-12-18
 
 ## Specification-оос сэргээн бичсэн review prompt

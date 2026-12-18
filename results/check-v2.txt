@@ -1,0 +1,5 @@
+AUDIT_DATE: 2026-12-18
+COMMAND: .\venv\bin\python.exe check_data.py users-v2.csv
+ENV: Python 3.12.11; Windows; script configures UTF-8 output
+OUTPUT:
+Асуудал олдсонгүй

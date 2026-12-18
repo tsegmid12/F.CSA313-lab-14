@@ -1,0 +1,37 @@
+AUDIT_DATE: 2026-12-18
+COMMAND: .\venv\bin\python.exe -c "import csv; from collections import Counter; rows=list(csv.DictReader(open('staff.csv',encoding='utf-8',newline=''))); groups=Counter(tuple(row[field] for field in ('unit_id','job_title','education')) for row in rows); print(f'rows={len(rows)}'); print(f'distinct_quasi_identifier_groups={len(groups)}'); print(f'k1_rows={sum(count == 1 for count in groups.values())}'); print(f'largest_group_size={max(groups.values())}')"
+ENV: Python 3.12.11; Windows
+OUTPUT:
+rows=296
+distinct_quasi_identifier_groups=142
+k1_rows=61
+largest_group_size=7
+COMMAND: .\venv\bin\python.exe -c "... print singleton example row 5 and U10 combination count ..."
+  File "<string>", line 1
+    import csv; from collections import Counter; rows=list(csv.DictReader(open('staff.csv',encoding='utf-8',newline=''))); qi=('unit_id','job_title','education'); groups=Counter(tuple(row[field] for field in qi) for row in rows); row5=tuple(rows[3][field] for field in qi); print(f'file_row_5_qi={row5}'); print(f'example_U10_count={groups[(
+                                                                                                                                                                                                                                                                                                                                                    ^
+SyntaxError: '(' was never closed
+RETRY: the first inline command had a PowerShell quoting syntax error; corrected here-string command follows.
+COMMAND: PowerShell here-string piped to .\venv\bin\python.exe -
+SCRIPT:
+import csv
+from collections import Counter
+with open("staff.csv", encoding="utf-8", newline="") as source:
+    rows = list(csv.DictReader(source))
+qi = ("unit_id", "job_title", "education")
+groups = Counter(tuple(row[field] for field in qi) for row in rows)
+row5 = tuple(rows[3][field] for field in qi)
+print("file_row_5_qi=" + str(row5))
+print("example_U10_count=" + str(groups[("U10", "Ахлах мэргэжилтэн", "Магистр")]))
+OUTPUT:
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "C:\msys64\mingw64\lib\python3.12\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 23-29: character maps to <undefined>
+RETRY: configure Python stdout to UTF-8.
+ENV: Python 3.12.11; Windows; PYTHONIOENCODING=utf-8
+OUTPUT:
+file_row_5_qi=('U08', 'Менежер', 'Магистр')
+example_U10_count=5

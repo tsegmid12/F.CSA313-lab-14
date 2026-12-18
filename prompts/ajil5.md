@@ -1,10 +1,8 @@
 # Ажил 5 — AI дүрмийн харьцуулалт ба provenance
 
 - AI бүтээгдэхүүн: Copilot SDK in VS Code
-- Загвар: `gpt-6-luna` (одоогийн review session-ийн model switch notification)
-- Загварын build/version: Not available
+- Загвар: `gpt-6-luna`
 - Огноо: 2026-12-18
-- Өмнөх session-ийн түүхий AI transcript: Not available
 
 ## Одоогийн review-д ашигласан prompt
 

@@ -1,0 +1,12 @@
+AUDIT_DATE: 2026-12-18
+COMMAND: npx playwright test
+ENV: Node v22.21.0; npm 10.9.4; Playwright 1.62.1; Chromium; default DEMO=demo-v1.html
+OUTPUT:
+
+Running 3 tests using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:12:5 › id локатор — demo-v1.html (153ms)
+  ok 2 [chromium] › tests_pw\login.spec.ts:17:5 › AI self-healing: button primary class — demo-v1.html (156ms)
+  ok 3 [chromium] › tests_pw\login.spec.ts:22:5 › семантик локатор — demo-v1.html (126ms)
+
+  3 passed (1.7s)
