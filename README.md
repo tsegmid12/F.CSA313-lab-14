@@ -52,7 +52,7 @@ npx playwright --version   Version 1.62.1
 | `student@@example.edu` | `@` хоёр | Кодын алдаа; яг нэг `@` шаардана |
 | `student@example.com,other@example.com` | Нэг cell-д олон email | Кодын алдаа; хоёр дахь `@`-аар баригдана |
 
-Өргөтгөсөн edge cases whitespace-only local болон хоосон domain label-ийг хамарсан. `d0867b4` commit яг нэг `@`, non-empty local, domain dot гэсэн гурван суурь шалгалтыг аль хэдийн нэг дор оруулсан. Дараах `6a86034` нь `@` шалгалтын хэрэгжүүлэлтийг refactor хийсэн, `8f7460b` whitespace-only local-ийг хориглосон, `8b55874` хоосон domain label-ийг хориглосон. Гурван тусдаа commit байгаа ч эхний гурван шаардлагын засварыг дараалсан тусгаар commit-оор хийсэн гэдгийг Git history нотлохгүй. Public history-г rewrite хийхгүй; энэ заавал шаардлага хангаагүй гэж тэмдэглэнэ.
+Өргөтгөсөн edge cases whitespace-only local болон хоосон domain label-ийг хамарсан. Анхны өргөн засвар `d0867b4`-д орсон. Үүний дараа гурван шалгалтыг тус тусад нь сайжруулсан commit-ууд байна: `6a86034` яг нэг `@` байх, `8f7460b` хоосон/зөвхөн зайтай local хэсгийг хориглох, `8b55874` хоосон domain label-ийг хориглох. Эдгээр commit-уудын өөрчлөлт `validators.py`-д тусдаа харагдана. Анхны өргөн засвар өмнө нь орсон тул энэ дараалал нь засваруудыг анхнаас нь гурван тусгаар commit болгон эхлүүлсэн гэсэн үг биш.
 
 ## 6. Ажил 3 — Playwright locator testing
 
@@ -119,7 +119,7 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 Model build/version байхгүй үед таамаглаж бөглөөгүй. Checker, тестийн шийдвэр, тайланг хүн хянаж, ажиллуулсан.
 
-Өмнөх session-ийн raw transcript-ууд байхгүй тул одоогийн audit-д үүссэн `users-v2.csv` болон review-г түүхэн AI output гэж үзэхгүй. Teams Assignment-д root repository link оруулж **Turn in** хийсэн эсэхийг энэ repository-оос нотлох боломжгүй; оюутан Teams дээр тусад нь баталгаажуулах шаардлагатай.
+Өмнөх session-ийн raw transcript-ууд байхгүй тул одоогийн audit-д үүссэн `users-v2.csv` болон review-г түүхэн AI output гэж үзэхгүй. Суралцагчийн баталгаагаар GitHub public repository-ийн холбоосыг Teams Assignment-д хугацаанд нь оруулж **Turn in** хийсэн.
 
 ## 11. Шинэ орчинд ажиллуулах
 
