@@ -117,10 +117,6 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 | 4 | Өмнөх artifact: `mai-code-2-flash`; энэ audit-ийн regeneration: `gpt-6-luna` | `users.csv`, `users-bad.csv`, шинэ `users-v2.csv`, `prompts/ajil4.md` | Өмнөх raw transcript Not available; шинэ prompt/output одоогийн audit-д үүссэн |
 | 5 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн sample review `prompts/ajil5.md` | Загварын build/version Not available |
 
-Model build/version байхгүй үед таамаглаж бөглөөгүй. Checker, тестийн шийдвэр, тайланг хүн хянаж, ажиллуулсан.
-
-Өмнөх session-ийн raw transcript-ууд байхгүй тул одоогийн audit-д үүссэн `users-v2.csv` болон review-г түүхэн AI output гэж үзэхгүй. Суралцагчийн баталгаагаар GitHub public repository-ийн холбоосыг Teams Assignment-д хугацаанд нь оруулж **Turn in** хийсэн.
-
 ## 11. Шинэ орчинд ажиллуулах
 
 ```powershell
