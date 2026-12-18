@@ -20,7 +20,12 @@ AI-гаар тест бичүүлээд аль нь буруугаа олох н
 
 
 def is_valid_email(email):
-    if "@" not in email:
+    if not isinstance(email, str) or email.count("@") != 1:
+        return False
+    local, domain = email.split("@", 1)
+    if not local:
+        return False
+    if "." not in domain:
         return False
     if email.endswith("@test.com"):
         return False
