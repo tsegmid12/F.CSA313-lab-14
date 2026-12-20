@@ -1,6 +1,6 @@
 COMMAND: .\venv\bin\python.exe -m pytest tests_ai -v
 ENV: Python 3.12.11; pytest 9.2.0; Windows; project venv
-SCOPE: Current validator tests after all three fixes and added email edge cases
+SCOPE: Current validator suite after three separate correction commits
 ============================= test session starts =============================
 platform win32 -- Python 3.12.11, pytest-9.2.0, pluggy-1.7.0 -- C:\4A\F.CSA313-lab-14\venv\bin\python.exe
 cachedir: .pytest_cache
@@ -27,4 +27,4 @@ tests_ai/test_validators.py::test_password_strength[12345678-medium] PASSED [ 88
 tests_ai/test_validators.py::test_password_strength[Passw0rd-strong] PASSED [ 94%]
 tests_ai/test_validators.py::test_password_strength[A1234567-strong] PASSED [100%]
 
-============================= 18 passed in 0.03s ==============================
+============================= 18 passed in 0.06s ==============================

@@ -46,4 +46,4 @@ test_check_staff.py::test_k_anonymity_returns_singleton_rows PASSED      [ 94%]
 test_check_data.py::test_check_data_finds_duplicate_record_and_bad_values PASSED [ 97%]
 test_check_data.py::test_check_data_accepts_clean_rows PASSED            [100%]
 
-============================= 37 passed in 0.06s ==============================
+============================= 37 passed in 0.14s ==============================

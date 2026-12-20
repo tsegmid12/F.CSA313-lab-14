@@ -52,7 +52,7 @@ npx playwright --version   Version 1.62.1
 | `student@@example.edu` | `@` хоёр | Кодын алдаа; яг нэг `@` шаардана |
 | `student@example.com,other@example.com` | Нэг cell-д олон email | Кодын алдаа; хоёр дахь `@`-аар баригдана |
 
-Өргөтгөсөн edge cases whitespace-only local болон хоосон domain label-ийг хамарсан. Анхны өргөн засвар `d0867b4`-д орсон. Үүний дараа гурван шалгалтыг тус тусад нь сайжруулсан commit-ууд байна: `6a86034` яг нэг `@` байх, `8f7460b` хоосон/зөвхөн зайтай local хэсгийг хориглох, `8b55874` хоосон domain label-ийг хориглох. Эдгээр commit-уудын өөрчлөлт `validators.py`-д тусдаа харагдана. Анхны өргөн засвар өмнө нь орсон тул энэ дараалал нь засваруудыг анхнаас нь гурван тусгаар commit болгон эхлүүлсэн гэсэн үг биш.
+Өргөтгөсөн edge cases whitespace-only local болон хоосон domain label-ийг хамарсан. Анхны өргөн засвар `d0867b4`-д гурван шалгалтыг хамтад нь оруулсан түүх хэвээр. Алдааг нэг бүрчлэн тусгаарлаж дахин зассан, тус тусдаа commit-ууд: `71e2050` яг нэг `@`, `7892af5` хоосон/зөвхөн зайтай local хэсэг, `78f9b0c` цэгтэй, хоосон label-гүй domain. Commit бүрийн дараа validator suite 18/18 ногоон гарсан. Эдгээр нь одоогийн тусдаа засварын нотолгоо; анхны commit-уудын цагийн дарааллыг өөрчилсөн гэж үзүүлэхгүй.
 
 ## 6. Ажил 3 — Playwright locator testing
 
@@ -126,10 +126,10 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 | Ажил | Бүтээгдэхүүн/model | Хадгалсан нотолгоо | Хязгаарлалт |
 |---|---|---|---|
-| 1 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн review prompt/response `prompts/ajil1.md` | Өмнөх raw transcript Not available |
-| 2 | Өмнөх generation model: Not available; энэ audit: Copilot SDK in VS Code / `gpt-6-luna` | Test artifact, review `prompts/ajil2.md` | Өмнөх raw transcript Not available |
-| 3 | Copilot SDK in VS Code / өмнөх session `mai-code-2-flash` | Locator review `prompts/ajil3.md` | Өмнөх raw transcript Not available |
-| 4 | Өмнөх artifact: `mai-code-2-flash`; энэ audit-ийн regeneration: `gpt-6-luna` | `users.csv`, `users-bad.csv`, шинэ `users-v2.csv`, `prompts/ajil4.md` | Өмнөх raw transcript Not available; шинэ prompt/output одоогийн audit-д үүссэн |
+| 1 | Өмнөх Copilot model build тодорхойгүй; одоогийн review `gpt-6-luna` гэж тэмдэглэгдсэн | Одоогийн prompt/response `prompts/ajil1.md` | Анхны session-ийн raw transcript байхгүй; одоогийн output түүхэн хуулбар биш |
+| 2 | Өмнөх generation model: Not available; одоогийн assistant-аар шинэ proposal | Test artifact, шинэ proposal `prompts/ajil2.md` | Анхны Copilot raw response байхгүй; шинэ proposal тусад нь тэмдэглэгдсэн |
+| 3 | Өмнөх session `mai-code-2-flash`; одоогийн review тусдаа | Locator prompt/review `prompts/ajil3.md` | Анхны session-ийн raw transcript байхгүй |
+| 4 | Өмнөх artifact: `mai-code-2-flash`; одоогийн regeneration тусдаа | `users.csv`, `users-bad.csv`, `users-v2.csv`, `prompts/ajil4.md` доторх prompt/CSV output | Анхны raw transcript байхгүй; одоогийн output түүхэн output гэж нэрлээгүй |
 | 5 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн sample review `prompts/ajil5.md` | Загварын build/version Not available |
 
 ### AI ба өөрийн хийсэн ажлын ялгаа
@@ -144,7 +144,7 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 ### Commit-ийн цаг ба хязгаарлалт
 
-Git-ийн commit цагт `d0867b4` (`validators.py`-ийн анхны өргөн засвар) **15:11:09**-д орсон; Ажил 3, 4, 5-ын commit-ууд **15:11:38**, **15:11:51**, **15:12:08**-д буюу бүгд нэг минутын дотор орсон. Иймээс анхны validator засвар Ажил 3–5-ын ажлын commit-уудаас түрүүлсэн ч цагийн хувьд маш ойр, мөн анхны commit гурван email шалгалтыг хамтад нь өөрчилсөн. `6a86034`, `8f7460b`, `8b55874` нь дараах тус тусын өөрчлөлтүүд; тэдгээрийг анхны гурван засварыг тус тусад нь commit хийсэн гэж тайлбарлахгүй. Анхны session-үүдийн raw AI output байхгүй тул сэргээн бичсэн prompt/харьцуулалтыг түүхэн raw output гэж тооцохгүй.
+Git-ийн commit цагт `d0867b4` (`validators.py`-ийн анхны өргөн засвар) **15:11:09**-д орсон; Ажил 3, 4, 5-ын commit-ууд **15:11:38**, **15:11:51**, **15:12:08**-д буюу бүгд нэг минутын дотор орсон. Анхны commit гурван email шалгалтыг хамтад нь өөрчилсөн тул түүхэн нөхцөл хэвээр, засварласан дүр эсгэхгүй. Дараа нь яг эдгээр шалгалтыг тус тусад нь зассан шинэ commit-ууд **2026-12-20 12:27:40**, **12:28:02**, **12:28:18 (+08:00)**-д орсон: `71e2050`, `7892af5`, `78f9b0c`. Эдгээр нь бодит тусдаа засварууд бөгөөд commit бүрийн дараа 18 тест ногоон болсон. Ажил 1–4-ийн анхны Copilot raw output сэргээгдэхгүй; `prompts/` дахь шинээр үүсгэсэн AI output-уудыг шинэ output гэж тодорхой шошголсон.
 
 ## 11. Шинэ орчинд ажиллуулах
 
