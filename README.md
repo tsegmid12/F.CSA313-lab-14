@@ -39,7 +39,7 @@ npx playwright --version   Version 1.62.1
 
 ## 4. Ажил 1 — Test case generation
 
-[test-cases.md](test-cases.md)-д R1–R5-тай холбоотой яг 14 давхардалгүй кейс, type, preconditions, steps, test data, expected result байна. AI-ийн энэ засварын session-д гарсан prompt/хариу [prompts/ajil1.md](prompts/ajil1.md)-д; өмнөх session-ийн түүхий transcript `Not available`. Бүртгэлгүй хэрэглэгчийн яг response, email-ийн формат, R3 түгжээний үргэлжлэх хугацаа шаардлагад бүрэн тодорхойгүй тул тодруулах зүйл гэж ялгасан.
+[test-cases.md](test-cases.md)-д R1–R5-тай холбоотой яг 14 давхардалгүй кейс, type, preconditions, steps, test data, expected result байна. Анхны 20 кейстэй AI-ийн түүхий хариу хуучин `64aff53` commit-оос сэргээгдэж [prompts/ajil1-original-2026-12-17.md](prompts/ajil1-original-2026-12-17.md)-д бүтнээр хадгалагдсан; одоогийн сонгосон кейс ба хассан/зассан тэмдэглэл [prompts/ajil1.md](prompts/ajil1.md)-д байна. Бүртгэлгүй хэрэглэгчийн яг response, email-ийн формат, R3 түгжээний үргэлжлэх хугацаа шаардлагад бүрэн тодорхойгүй тул тодруулах зүйл гэж ялгасан.
 
 ## 5. Ажил 2 — AI testing ба validation
 
@@ -126,7 +126,7 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 | Ажил | Бүтээгдэхүүн/model | Хадгалсан нотолгоо | Хязгаарлалт |
 |---|---|---|---|
-| 1 | Өмнөх Copilot model build тодорхойгүй; одоогийн review `gpt-6-luna` гэж тэмдэглэгдсэн | Одоогийн prompt/response `prompts/ajil1.md` | Анхны session-ийн raw transcript байхгүй; одоогийн output түүхэн хуулбар биш |
+| 1 | Анхны файлд ChatGPT / GPT-6 гэж тэмдэглэсэн; одоогийн review `gpt-6-luna` гэж тэмдэглэгдсэн | Анхны raw output: `prompts/ajil1-original-2026-12-17.md`; одоогийн prompt/response: `prompts/ajil1.md` | Анхны гаралт хуучин commit-оос сэргээгдсэн; бусад ажлын гаралттай provenance-г андуурахгүй |
 | 2 | Өмнөх generation model: Not available; одоогийн assistant-аар шинэ proposal | Test artifact, шинэ proposal `prompts/ajil2.md` | Анхны Copilot raw response байхгүй; шинэ proposal тусад нь тэмдэглэгдсэн |
 | 3 | Өмнөх session `mai-code-2-flash`; одоогийн review тусдаа | Locator prompt/review `prompts/ajil3.md` | Анхны session-ийн raw transcript байхгүй |
 | 4 | Өмнөх artifact: `mai-code-2-flash`; одоогийн regeneration тусдаа | `users.csv`, `users-bad.csv`, `users-v2.csv`, `prompts/ajil4.md` доторх prompt/CSV output | Анхны raw transcript байхгүй; одоогийн output түүхэн output гэж нэрлээгүй |
