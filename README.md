@@ -43,7 +43,7 @@ npx playwright --version   Version 1.62.1
 
 ## 5. Ажил 2 — AI testing ба validation
 
-[tests_ai/test_validators.py](tests_ai/test_validators.py)-ийн анхны 14 тестийн baseline **4 failed, 10 passed** байсан ([baseline](results/pytest-ai-before.txt)); code-only suite мөн адил дөрвөн failure үзүүлсэн ([code-only](results/pytest-ai-code-only.txt)). Засварын дараах suite **18 passed** ([after](results/pytest-ai-after.txt)). Эдгээр нь гурван үндсэн зөрүүг илрүүлсэн: `@` яг нэг байх, local part хоосон биш байх, domain-д dot байх; олон email-ийн жишээ exact-one-`@` дүрмээр баригдсан.
+[tests_ai/test_validators.py](tests_ai/test_validators.py)-ийн анхны 14 тестийн baseline **4 failed, 10 passed** байсан ([baseline](results/pytest-ai-before.txt)); code-only suite мөн адил дөрвөн failure үзүүлсэн ([code-only](results/pytest-ai-code-only.txt)). Засварын дараах suite **18 passed** ([after](results/pytest-ai-after.txt)). Анхны AI-ийн үүсгэсэн test-code artifact `db4aa1e` commit-оос [prompts/ajil2-original-ai-test-artifact.py](prompts/ajil2-original-ai-test-artifact.py)-д сэргээсэн; энэ нь artifact болохоос chat transcript биш. Одоогийн дахин гаргасан test proposal [prompts/ajil2.md](prompts/ajil2.md)-д байна. Эдгээр тест гурван үндсэн зөрүүг илрүүлсэн: `@` яг нэг байх, local part хоосон биш байх, domain-д dot байх; олон email-ийн жишээ exact-one-`@` дүрмээр баригдсан.
 
 | Failure input | Шалгасан зүйл | Шийдвэр / үндэслэл |
 |---|---|---|
@@ -56,7 +56,7 @@ npx playwright --version   Version 1.62.1
 
 ## 6. Ажил 3 — Playwright locator testing
 
-[tests_pw/login.spec.ts](tests_pw/login.spec.ts) нь ID, CSS self-healing, semantic role/name locator-ийг шалгана. v2 дээр `#loginBtn` 10 секундийн `TimeoutError` өгсөн; CSS class locator v2-д ногоон болсон; `getByRole('button', { name: 'Нэвтрэх' })` v1 болон v2 дээр ногоон.
+[tests_pw/login.spec.ts](tests_pw/login.spec.ts) нь ID, CSS self-healing, semantic role/name locator-ийг шалгана. Анхны locator test-code artifact-ийг `1029cc5` commit-оос [prompts/ajil3-original-ai-locator-artifact.ts](prompts/ajil3-original-ai-locator-artifact.ts)-д сэргээсэн; эх AI chat transcript хадгалагдаагүй. v2 дээр `#loginBtn` 10 секундийн `TimeoutError` өгсөн; CSS class locator v2-д ногоон болсон; `getByRole('button', { name: 'Нэвтрэх' })` v1 болон v2 дээр ногоон.
 
 | Evidence | Бодит үр дүн |
 |---|---|
@@ -70,7 +70,7 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 ## 7. Ажил 4 — Synthetic data
 
-[users.csv](users.csv) 20 synthetic мөртэй бөгөөд `example.test` ашигласан. [users-bad.csv](users-bad.csv) duplicate record/email, буруу email, age=200/-1, хоосон name/country/role агуулдаг. [check_data.py](check_data.py) эдгээрийг мөрийн дугаартай илрүүлдэг; [test_check_data.py](test_check_data.py)-д муу өгөгдлийг илрүүлэх, цэвэр өгөгдлийг зөвшөөрөх хоёр тест бий. Өмнөх session-ийн generation transcript `Not available`; энэ audit-д хадгалсан prompt-оор дахин 20 мөр үүсгэж [users-v2.csv](users-v2.csv)-д хадгалан checker-ээр шалгав. Бодит гаралт: [v1](results/check-v1.txt), [bad fixture](results/check-bad.txt), [regenerated v2](results/check-v2.txt).
+[users.csv](users.csv) 20 synthetic мөртэй бөгөөд `example.test` ашигласан. Эхний CSV artifact-ийг `6862870` commit-оос [prompts/ajil4-original-ai-output.csv](prompts/ajil4-original-ai-output.csv)-д яг тэр чигээр сэргээсэн; өмнөх chat transcript хадгалагдаагүй. [users-bad.csv](users-bad.csv) duplicate record/email, буруу email, age=200/-1, хоосон name/country/role агуулдаг. [check_data.py](check_data.py) эдгээрийг мөрийн дугаартай илрүүлдэг; [test_check_data.py](test_check_data.py)-д муу өгөгдлийг илрүүлэх, цэвэр өгөгдлийг зөвшөөрөх хоёр тест бий. Энэ audit-д хадгалсан prompt-оор дахин 20 мөр үүсгэж [users-v2.csv](users-v2.csv)-д хадгалан checker-ээр шалгав. Бодит гаралт: [v1](results/check-v1.txt), [bad fixture](results/check-bad.txt), [regenerated v2](results/check-v2.txt).
 
 ## 8. Ажил 5 — Data Quality metrics
 
@@ -127,9 +127,9 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 | Ажил | Бүтээгдэхүүн/model | Хадгалсан нотолгоо | Хязгаарлалт |
 |---|---|---|---|
 | 1 | Анхны файлд ChatGPT / GPT-6 гэж тэмдэглэсэн; одоогийн review `gpt-6-luna` гэж тэмдэглэгдсэн | Анхны raw output: `prompts/ajil1-original-2026-12-17.md`; одоогийн prompt/response: `prompts/ajil1.md` | Анхны гаралт хуучин commit-оос сэргээгдсэн; бусад ажлын гаралттай provenance-г андуурахгүй |
-| 2 | Өмнөх generation model: Not available; одоогийн assistant-аар шинэ proposal | Test artifact, шинэ proposal `prompts/ajil2.md` | Анхны Copilot raw response байхгүй; шинэ proposal тусад нь тэмдэглэгдсэн |
-| 3 | Өмнөх session `mai-code-2-flash`; одоогийн review тусдаа | Locator prompt/review `prompts/ajil3.md` | Анхны session-ийн raw transcript байхгүй |
-| 4 | Өмнөх artifact: `mai-code-2-flash`; одоогийн regeneration тусдаа | `users.csv`, `users-bad.csv`, `users-v2.csv`, `prompts/ajil4.md` доторх prompt/CSV output | Анхны raw transcript байхгүй; одоогийн output түүхэн output гэж нэрлээгүй |
+| 2 | Өмнөх generation model: Not available; одоогийн assistant-аар шинэ proposal | Commit-оос сэргээсэн AI test artifact, шинэ proposal `prompts/ajil2.md` | Анхны chat transcript байхгүй; test artifact өөрөө commit-д хадгалагдсан |
+| 3 | Өмнөх session `mai-code-2-flash`; одоогийн review тусдаа | Commit-оос сэргээсэн locator test artifact, prompt/review `prompts/ajil3.md` | Анхны chat transcript байхгүй; executable artifact хадгалагдсан |
+| 4 | Өмнөх artifact: `mai-code-2-flash`; одоогийн regeneration тусдаа | Commit-оос сэргээсэн эхний CSV, `users-bad.csv`, `users-v2.csv`, `prompts/ajil4.md` | Анхны chat transcript байхгүй; эхний CSV artifact commit-д хадгалагдсан |
 | 5 | Copilot SDK in VS Code / `gpt-6-luna` | Одоогийн sample review `prompts/ajil5.md` | Загварын build/version Not available |
 
 ### AI ба өөрийн хийсэн ажлын ялгаа
@@ -144,7 +144,7 @@ CSS class нь redesign-д өөрчлөгдөх эрсдэлтэй; semantic rol
 
 ### Commit-ийн цаг ба хязгаарлалт
 
-Git-ийн commit цагт `d0867b4` (`validators.py`-ийн анхны өргөн засвар) **15:11:09**-д орсон; Ажил 3, 4, 5-ын commit-ууд **15:11:38**, **15:11:51**, **15:12:08**-д буюу бүгд нэг минутын дотор орсон. Анхны commit гурван email шалгалтыг хамтад нь өөрчилсөн тул түүхэн нөхцөл хэвээр, засварласан дүр эсгэхгүй. Дараа нь яг эдгээр шалгалтыг тус тусад нь зассан шинэ commit-ууд **2026-12-20 12:27:40**, **12:28:02**, **12:28:18 (+08:00)**-д орсон: `71e2050`, `7892af5`, `78f9b0c`. Эдгээр нь бодит тусдаа засварууд бөгөөд commit бүрийн дараа 18 тест ногоон болсон. Ажил 1–4-ийн анхны Copilot raw output сэргээгдэхгүй; `prompts/` дахь шинээр үүсгэсэн AI output-уудыг шинэ output гэж тодорхой шошголсон.
+Git-ийн commit цагт `d0867b4` (`validators.py`-ийн анхны өргөн засвар) **15:11:09**-д орсон; Ажил 3, 4, 5-ын commit-ууд **15:11:38**, **15:11:51**, **15:12:08**-д буюу бүгд нэг минутын дотор орсон. Анхны commit гурван email шалгалтыг хамтад нь өөрчилсөн тул түүхэн нөхцөл хэвээр. Дараа нь яг эдгээр шалгалтыг тус тусад нь зассан шинэ commit-ууд **2026-12-20 12:27:40**, **12:28:02**, **12:28:18 (+08:00)**-д орсон: `71e2050`, `7892af5`, `78f9b0c`; commit бүрийн дараа 18 тест ногоон болсон. Ажил 1-ийн бүтэн AI raw output болон Ажил 2–4-ийн анхны AI artifact-ууд хуучин commit-уудаас сэргээгдсэн. Ажил 2–4-ийн түүхий chat transcript байхгүй тул сэргээсэн code/CSV artifact-ийг transcript гэж нэрлээгүй.
 
 ## 11. Шинэ орчинд ажиллуулах
 
