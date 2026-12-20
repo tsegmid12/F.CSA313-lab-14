@@ -27,8 +27,7 @@ def is_valid_email(email):
     local, domain = email.split("@", 1)
     if not local or local.isspace():
         return False
-    domain_labels = domain.split(".")
-    if len(domain_labels) < 2 or any(not label for label in domain_labels):
+    if "." not in domain or any(not label for label in domain.split(".")):
         return False
     if email.endswith("@test.com"):
         return False
